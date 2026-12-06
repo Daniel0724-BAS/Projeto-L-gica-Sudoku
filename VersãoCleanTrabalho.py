@@ -58,3 +58,13 @@ def resolver_sudoku(sudoku):
         # Garante unicidade de valores em linhas.
         for l1, l2 in combinations(range(tamanho_linha), 2):
             formula.add_clause([-var(l1, idx, val), -var(l2, idx, val)])
+
+    # Garante a unicidade dos valores por quadrante.
+    for ql in range(0, tamanho_linha, bloco_linhas):
+        for qc in range(0, tamanho_linha, bloco_colunas):
+            # Extrai endereço (l, c) de cada casa no quadrante.
+            bloco = list(product(range(ql, ql + bloco_linhas), range(qc, qc + bloco_colunas)))
+            for val in range(1, tamanho_linha + 1):
+                for (l1, c1), (l2, c2) in combinations(bloco, 2):
+                    formula.add_clause([-var(l1, c1, val), -var(l2, c2, val)])
+
