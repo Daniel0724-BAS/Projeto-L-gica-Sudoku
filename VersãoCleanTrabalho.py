@@ -77,3 +77,16 @@ def resolver_sudoku(sudoku):
                 raise ValueError(f"Valor inválido {val} em ({l}, {c}).")
 
             formula.add_clause([var(l, c, val)]
+
+    # Resolve o tabuleiro do Sudoku levando em conta a formula lógica criada.
+    if not formula.solve():
+        return None
+
+    solucao = [[0] * tamanho_linha for _ in range(tamanho_linha)]
+
+    for casa in formula.get_model():
+        if casa > 0:
+            l, c, val = vpool.obj(casa)
+            solucao[l][c] = val
+
+    return solucao
