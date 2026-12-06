@@ -68,3 +68,12 @@ def resolver_sudoku(sudoku):
                 for (l1, c1), (l2, c2) in combinations(bloco, 2):
                     formula.add_clause([-var(l1, c1, val), -var(l2, c2, val)])
 
+    # Adiciona os valores pré-estabelecidos no sudoku (que não sejam 0).
+    for l, c in product(range(tamanho_linha), repeat=2):
+        val = sudoku[l][c]
+        if val != 0:
+            # Verificia se o valor de alguma casa no bloco é maior que o tamanho da linha.
+            if not (1 <= val <= tamanho_linha):
+                raise ValueError(f"Valor inválido {val} em ({l}, {c}).")
+
+            formula.add_clause([var(l, c, val)]
