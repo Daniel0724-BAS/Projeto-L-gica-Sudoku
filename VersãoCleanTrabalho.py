@@ -107,3 +107,12 @@ def imprimir_sudoku(grid):
             val = str(grid[l][c]) if grid[l][c] != 0 else "."
             linha.append(val.rjust(largura))
         print(" ".join(linha))
+
+solucao = resolver_sudoku(sudoku)
+
+if solucao is None:
+    print("Nenhuma solução encontrada.")
+else:
+    print("Solução encontrada:")
+    imprimir_sudoku(solucao)
+
