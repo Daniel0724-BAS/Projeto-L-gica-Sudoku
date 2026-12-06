@@ -90,3 +90,20 @@ def resolver_sudoku(sudoku):
             solucao[l][c] = val
 
     return solucao
+
+def imprimir_sudoku(grid):
+    tamanho_linha = len(grid)
+    bloco_linhas, bloco_colunas = dimensoes_bloco(tamanho_linha)
+    largura = len(str(tamanho_linha))
+    num_divisores_vert = (tamanho_linha // bloco_colunas) - 1
+
+    for l in range(tamanho_linha):
+        if l % bloco_linhas == 0 and l != 0:
+            print("-" * (tamanho_linha * (largura + 1) + num_divisores_vert * 2 - 1))
+        linha = []
+        for c in range(tamanho_linha):
+            if c % bloco_colunas == 0 and c != 0:
+                linha.append("|")
+            val = str(grid[l][c]) if grid[l][c] != 0 else "."
+            linha.append(val.rjust(largura))
+        print(" ".join(linha))
