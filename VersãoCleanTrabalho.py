@@ -49,3 +49,12 @@ def resolver_sudoku(sudoku):
         formula.add_clause(casas)
         for x1, x2 in combinations(casas, 2):
             formula.add_clause([-x1, -x2])
+
+    # Verifica repetição em linhas e colunas.
+    for idx, val in product(range(tamanho_linha), range(1, tamanho_linha + 1)):
+        # Garante unicidade de valores em colunas.
+        for c1, c2 in combinations(range(tamanho_linha), 2):
+            formula.add_clause([-var(idx, c1, val), -var(idx, c2, val)])
+        # Garante unicidade de valores em linhas.
+        for l1, l2 in combinations(range(tamanho_linha), 2):
+            formula.add_clause([-var(l1, idx, val), -var(l2, idx, val)])
