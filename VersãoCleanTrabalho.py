@@ -1,6 +1,7 @@
 import math
 from pysat.solvers import Glucose4
 from pysat.formula import IDPool
+from itertools import combinations, product
 
 sudoku = [
     [5, 3, 0, 0, 7, 0, 0, 0, 0],
@@ -41,3 +42,10 @@ def resolver_sudoku(sudoku):
     # Simplifica a escrita do código
     def var(l, c, val):
         return vpool.id((l, c, val))
+
+    # Garante que tenha um número de 1 até N por casa do quadrante.
+    for l, c in product(range(tamanho_linha), repeat=2):
+        casas = [var(l, c, val) for val in range(1, tamanho_linha + 1)]
+        formula.add_clause(casas)
+        for x1, x2 in combinations(casas, 2):
+            formula.add_clause([-x1, -x2])
