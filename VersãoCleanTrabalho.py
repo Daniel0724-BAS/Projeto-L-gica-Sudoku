@@ -1,4 +1,6 @@
 import math
+from pysat.solvers import Glucose4
+from pysat.formula import IDPool
 
 sudoku = [
     [5, 3, 0, 0, 7, 0, 0, 0, 0],
@@ -32,3 +34,10 @@ def resolver_sudoku(sudoku):
         # Verifica se é primo
     if bloco_linhas == 1:
         raise ValueError(f"{tamanho_linha} é número primo e não forma quadrantes válidos no tabuleiro do Sudoku.")
+
+    vpool = IDPool() # Instância utilizada no código inteiro
+    formula = Glucose4() # Solver
+
+    # Simplifica a escrita do código
+    def var(l, c, val):
+        return vpool.id((l, c, val))
