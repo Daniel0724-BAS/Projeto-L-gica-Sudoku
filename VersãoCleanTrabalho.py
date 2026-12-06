@@ -19,3 +19,16 @@ def dimensoes_bloco(tamanho):
             l = tamanho // a
             return a, l # Retorna as dimensões do bloco no formato (altura, largura)
     return None
+
+def resolver_sudoku(sudoku):
+    tamanho_linha = len(sudoku)
+
+    # Verifica se todas as linhas do sudoku tem o mesmo tamanho.
+    if tamanho_linha < 4 or any(len(linha) != tamanho_linha for linha in sudoku):
+        raise ValueError("O tabuleiro do Sudoku deve ser uma matriz quadrada N x N (tamanho_linha >= 4).")
+
+    bloco_linhas, bloco_colunas = dimensoes_bloco(tamanho_linha)
+
+        # Verifica se é primo
+    if bloco_linhas == 1:
+        raise ValueError(f"{tamanho_linha} é número primo e não forma quadrantes válidos no tabuleiro do Sudoku.")
