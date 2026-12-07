@@ -19,7 +19,7 @@ sudoku = [
 
 def dimensoes_bloco(tamanho):
     for a in range(math.isqrt(tamanho), 0, -1):
-        # Pega o menor divisor de tamanho.
+        # Pega o maior divisor de tamanho.
         if tamanho % a == 0:
             l = tamanho // a
             return a, l # Retorna as dimensões do bloco no formato (altura, largura)
@@ -34,7 +34,7 @@ def resolver_sudoku(sudoku):
 
     bloco_linhas, bloco_colunas = dimensoes_bloco(tamanho_linha)
 
-        # Verifica se é primo
+    # Verifica se é primo
     if bloco_linhas == 1:
         raise ValueError(f"{tamanho_linha} é número primo e não forma quadrantes válidos no tabuleiro do Sudoku.")
 
